@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kotak Misteri IPAS — Halaman Guru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+<div class="bg-scene" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="hill hill-back"></div>
+  <div class="hill hill-front"></div>
+</div>
+
+<div class="admin-wrap">
+
+  <header class="admin-header">
+    <div>
+      <p class="eyebrow">Kotak Misteri IPAS</p>
+      <h1 class="admin-title">👩‍🏫 Halaman Guru</h1>
+      <p class="admin-subtitle">Kelola soal yang akan muncul di dalam permainan.</p>
+    </div>
+    <a href="index.html" class="btn btn-reset admin-back-btn">🏠 Kembali ke Game</a>
+  </header>
+
+  <section class="admin-summary">
+    <div class="stat-card">
+      <span class="stat-icon">📚</span>
+      <div>
+        <p class="stat-label">Total Soal Tersimpan</p>
+        <p class="stat-value" id="totalSoalCount">0</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">🎮</span>
+      <div>
+        <p class="stat-label">Dipakai per Sesi Main</p>
+        <p class="stat-value" id="usedPerSessionCount">0</p>
+      </div>
+    </div>
+    <button id="btnResetDefault" class="btn btn-reset">↺ Kembalikan Soal Bawaan</button>
+  </section>
+
+  <main class="admin-main">
+
+    <!-- ================= FORM TAMBAH / EDIT SOAL ================= -->
+    <section class="admin-card admin-form-card">
+      <h2 id="formTitle" class="admin-card-title">➕ Tambah Soal Baru</h2>
+
+      <form id="questionForm" class="question-form">
+        <label class="field-label" for="inputQuestion">Pertanyaan</label>
+        <textarea id="inputQuestion" class="field-input" rows="2" placeholder="Contoh: Apa fungsi akar pada tumbuhan?" required></textarea>
+
+        <div class="options-grid">
+          <div class="option-field">
+            <label class="field-label" for="inputOptA">
+              <input type="radio" name="correctOption" value="0" id="radioA" checked>
+              Pilihan A 
+            </label>
+            <input type="text" id="inputOptA" class="field-input" placeholder="Jawaban A" required>
+          </div>
+          <div class="option-field">
+            <label class="field-label" for="inputOptB">
+              <input type="radio" name="correctOption" value="1" id="radioB">
+              Pilihan B
+            </label>
+            <input type="text" id="inputOptB" class="field-input" placeholder="Jawaban B" required>
+          </div>
+          <div class="option-field">
+            <label class="field-label" for="inputOptC">
+              <input type="radio" name="correctOption" value="2" id="radioC">
+              Pilihan C
+            </label>
+            <input type="text" id="inputOptC" class="field-input" placeholder="Jawaban C" required>
+          </div>
+          <div class="option-field">
+            <label class="field-label" for="inputOptD">
+              <input type="radio" name="correctOption" value="3" id="radioD">
+              Pilihan D
+            </label>
+            <input type="text" id="inputOptD" class="field-input" placeholder="Jawaban D" required>
+          </div>
+        </div>
+        <p class="field-hint">Pilih jawaban yang benar.</p>
+
+        <label class="field-label" for="inputExplain">Penjelasan Singkat (muncul setelah siswa menjawab)</label>
+        <textarea id="inputExplain" class="field-input" rows="2" placeholder="Contoh: Akar berfungsi menyerap air dan zat hara dari tanah." required></textarea>
+
+        <div id="formError" class="form-error"></div>
+
+        <div class="form-actions">
+          <button type="submit" id="btnSubmitForm" class="btn btn-primary">➕ Tambah Soal</button>
+          <button type="button" id="btnCancelEdit" class="btn btn-reset hidden">Batal Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================= DAFTAR SOAL ================= -->
+    <section class="admin-card admin-list-card">
+      <h2 class="admin-card-title">📋 Daftar Soal</h2>
+      <div id="questionList" class="question-list"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="questions-data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

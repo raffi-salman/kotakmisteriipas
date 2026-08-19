@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kotak Misteri IPAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= DEKORASI LATAR ================= -->
+<div class="bg-scene" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+  <div class="hill hill-back"></div>
+  <div class="hill hill-front"></div>
+  <div class="leaf leaf-1">🍃</div>
+  <div class="leaf leaf-2">🌿</div>
+  <div class="leaf leaf-3">🍀</div>
+</div>
+
+<!-- ================= TOMBOL MUSIK ================= -->
+<button id="musicToggle" class="music-btn" aria-label="Nyalakan atau matikan musik">
+  <span id="musicIcon">🔊</span>
+</button>
+
+<!-- ================= HALAMAN 1: PEMBUKA ================= -->
+<section id="screen-start" class="screen screen-start active">
+  <div class="start-card">
+    <div class="mascot" aria-hidden="true">🦉</div>
+    <p class="eyebrow">IPAS · Kelas 4 SD</p>
+    <h1 class="title-big">Kotak Misteri <span>IPAS</span></h1>
+    <p class="subtitle">Ayo buka kotaknya dan kumpulkan bintang! ⭐</p>
+    <div class="start-icons" aria-hidden="true">
+      <span>🌱</span><span>💧</span><span>☀️</span><span>🧭</span><span>🔭</span>
+    </div>
+    <button id="btnMulai" class="btn btn-primary btn-big">
+      <span class="btn-icon">▶</span> Mulai Bermain
+    </button>
+    <p id="startHint" class="hint">18 kotak · 18 pertanyaan seru menantimu!</p>
+    <a href="admin.html" class="teacher-link">👩‍🏫 Guru? Kelola soal di sini</a>
+  </div>
+</section>
+
+<!-- ================= HALAMAN GAME ================= -->
+<section id="screen-game" class="screen screen-game">
+  <header class="game-topbar">
+    <div class="stat-card stat-score">
+      <span class="stat-icon">⭐</span>
+      <div>
+        <p class="stat-label">Skor</p>
+        <p class="stat-value" id="scoreValue">0</p>
+      </div>
+    </div>
+    <div class="stat-card stat-correct">
+      <span class="stat-icon">✅</span>
+      <div>
+        <p class="stat-label">Benar</p>
+        <p class="stat-value" id="correctValue">0</p>
+      </div>
+    </div>
+    <div class="stat-card stat-wrong">
+      <span class="stat-icon">❌</span>
+      <div>
+        <p class="stat-label">Salah</p>
+        <p class="stat-value" id="wrongValue">0</p>
+      </div>
+    </div>
+    <button id="btnReset" class="btn btn-reset" title="Mulai ulang permainan">🔄 Reset</button>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+    <p class="progress-text"><span id="progressCount">0</span> / <span id="totalBoxesLabel">18</span> Kotak Terbuka</p>
+  </div>
+
+  <div id="boxGrid" class="box-grid"></div>
+</section>
+
+<!-- ================= HALAMAN HASIL ================= -->
+<section id="screen-result" class="screen screen-result">
+  <div class="result-card">
+    <div class="result-confetti-burst" aria-hidden="true">🎉</div>
+    <h2 class="result-title">Selamat, Petualang IPAS!</h2>
+    <p id="resultStars" class="result-stars">★★★★★</p>
+    <div class="result-grid">
+      <div class="result-item">
+        <p class="result-item-label">Total Skor</p>
+        <p class="result-item-value" id="resultScore">0</p>
+      </div>
+      <div class="result-item">
+        <p class="result-item-label">Jumlah Benar</p>
+        <p class="result-item-value" id="resultCorrect">0</p>
+      </div>
+      <div class="result-item">
+        <p class="result-item-label">Jumlah Salah</p>
+        <p class="result-item-value" id="resultWrong">0</p>
+      </div>
+      <div class="result-item">
+        <p class="result-item-label">Persentase</p>
+        <p class="result-item-value" id="resultPercent">0%</p>
+      </div>
+    </div>
+    <p id="resultMessage" class="result-message">Kamu hebat sekali!</p>
+    <button id="btnMainLagi" class="btn btn-primary btn-big">🏠 Kembali ke Beranda</button>
+  </div>
+</section>
+
+<!-- ================= MODAL PERTANYAAN ================= -->
+<div id="modalOverlay" class="modal-overlay">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalQuestionNumber">
+    <div class="modal-header">
+      <span id="modalQuestionNumber" class="modal-number">Soal 1</span>
+      <div class="timer-wrap">
+        <svg class="timer-ring" viewBox="0 0 44 44">
+          <circle class="timer-ring-bg" cx="22" cy="22" r="19"></circle>
+          <circle id="timerRingFg" class="timer-ring-fg" cx="22" cy="22" r="19"></circle>
+        </svg>
+        <span id="timerValue" class="timer-value">30</span>
+      </div>
+    </div>
+
+    <div id="modalBody" class="modal-body">
+      <p id="modalQuestionText" class="modal-question"></p>
+      <div id="modalOptions" class="modal-options"></div>
+      <button id="btnJawab" class="btn btn-primary btn-block" disabled>Jawab</button>
+    </div>
+
+    <div id="modalFeedback" class="modal-feedback">
+      <div id="feedbackIcon" class="feedback-icon">🎉</div>
+      <h3 id="feedbackTitle" class="feedback-title">Benar!</h3>
+      <p id="feedbackPoint" class="feedback-point">+10 poin</p>
+      <p id="feedbackExplain" class="feedback-explain"></p>
+      <button id="btnLanjut" class="btn btn-primary btn-block">Lanjut →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= WADAH CONFETTI ================= -->
+<div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+<script src="questions-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

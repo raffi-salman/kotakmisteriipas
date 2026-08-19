@@ -1,0 +1,300 @@
+/* =========================================================
+   KOTAK MISTERI IPAS — HALAMAN GURU (ADMIN)
+   Menggunakan token warna & tipografi yang sama dari style.css
+   ========================================================= */
+
+.admin-body {
+  min-height: 100vh;
+  height: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.admin-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+/* ---------------------------------------------------------
+   HEADER
+   --------------------------------------------------------- */
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.admin-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 34px);
+  color: var(--blue-deep);
+  font-weight: 800;
+  margin: 2px 0 6px;
+}
+
+.admin-subtitle {
+  color: #4d6a8a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.admin-back-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   RINGKASAN
+   --------------------------------------------------------- */
+.admin-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: stretch;
+  margin-bottom: 28px;
+}
+.admin-summary .stat-card { flex: 1 1 220px; }
+.admin-summary .btn-reset { flex: 0 0 auto; }
+
+/* ---------------------------------------------------------
+   LAYOUT UTAMA
+   --------------------------------------------------------- */
+.admin-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .admin-main { grid-template-columns: 1fr; }
+}
+
+.admin-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 24px;
+}
+
+.admin-form-card { position: sticky; top: 24px; }
+@media (max-width: 860px) {
+  .admin-form-card { position: static; }
+}
+
+.admin-card-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--blue-deep);
+  margin-bottom: 16px;
+}
+
+/* ---------------------------------------------------------
+   FORM
+   --------------------------------------------------------- */
+.question-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue-deep);
+  margin-top: 12px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.field-label input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green-leaf);
+  cursor: pointer;
+}
+
+.field-input {
+  width: 100%;
+  border: 2px solid #e6eef8;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+  resize: vertical;
+  transition: border-color 0.15s ease;
+}
+.field-input:focus {
+  outline: none;
+  border-color: var(--blue-sky);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+}
+@media (max-width: 520px) {
+  .options-grid { grid-template-columns: 1fr; }
+}
+
+.option-field .field-label {
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: #7d95b0;
+  margin-top: 6px;
+}
+
+.form-error {
+  display: none;
+  background: #ffe4e4;
+  color: var(--red-deep);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+.form-error.active { display: block; }
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+.form-actions .btn { padding: 12px 22px; font-size: 14px; }
+.hidden { display: none !important; }
+
+/* ---------------------------------------------------------
+   DAFTAR SOAL
+   --------------------------------------------------------- */
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 74vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.question-item {
+  border: 2px solid #eef3f9;
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  transition: border-color 0.15s ease;
+}
+.question-item:hover { border-color: var(--blue-pale); }
+
+.question-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.question-item-number {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--blue-deep);
+  font-size: 13px;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge-default { background: var(--blue-pale); color: var(--blue-deep); }
+.badge-custom { background: var(--green-pale); color: var(--green-deep); }
+
+.question-item-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.question-item-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+@media (max-width: 520px) {
+  .question-item-options { grid-template-columns: 1fr; }
+}
+
+.question-item-option {
+  font-size: 13px;
+  color: #4d6a8a;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #f5f9ff;
+}
+.question-item-option.is-correct {
+  background: var(--green-pale);
+  color: var(--green-deep);
+  font-weight: 700;
+}
+
+.question-item-explain {
+  font-size: 12.5px;
+  color: #7d95b0;
+  background: #f9fbff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.question-item-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.mini-btn {
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 2px solid transparent;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.mini-btn:active { transform: scale(0.95); }
+
+.mini-btn-edit {
+  background: var(--blue-pale);
+  color: var(--blue-deep);
+}
+.mini-btn-edit:hover { background: #c3e0ff; }
+
+.mini-btn-delete {
+  background: #ffe4e4;
+  color: var(--red-deep);
+}
+.mini-btn-delete:hover { background: #ffcccc; }
+
+.empty-list-msg {
+  text-align: center;
+  color: #7d95b0;
+  font-size: 14px;
+  padding: 30px 10px;
+}
