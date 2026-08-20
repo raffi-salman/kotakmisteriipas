@@ -41,6 +41,7 @@ const screenResult = document.getElementById("screen-result");
 
 const btnMulai = document.getElementById("btnMulai");
 const btnReset = document.getElementById("btnReset");
+const btnBackHome = document.getElementById("btnBackHome");
 const btnMainLagi = document.getElementById("btnMainLagi");
 const musicToggle = document.getElementById("musicToggle");
 const musicIcon = document.getElementById("musicIcon");
@@ -482,6 +483,16 @@ btnReset.addEventListener("click", () => {
   playClickSound();
   if (confirm("Mulai ulang permainan dari awal?")) {
     initGame();
+  }
+});
+
+ btnBackHome.addEventListener("click", () => {
+  playClickSound();
+  if (confirm("Kembali ke halaman awal? Progres permainan saat ini akan hilang.")) {
+    // clearInterval(timerInterval);
+    populateFilterSelects();
+    updateStartHint();
+    showScreen(screenStart);
   }
 });
 

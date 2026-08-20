@@ -347,6 +347,15 @@ button { font-family: inherit; cursor: pointer; border: none; }
   overflow: hidden;
 }
 
+.eyebrow {
+  font-weight: 700;
+  color: var(--blue-sky);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
 .game-topbar {
   display: flex;
   flex-wrap: wrap;
