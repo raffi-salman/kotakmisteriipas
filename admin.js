@@ -205,7 +205,7 @@ questionForm.addEventListener("submit", (e) => {
    --------------------------------------------------------- */
 btnResetDefault.addEventListener("click", () => {
   const ok = confirm(
-    "Kembalikan ke soal bawaan?\n\nSemua soal yang sudah Anda tambahkan atau ubah akan hilang dan diganti dengan 18 soal bawaan."
+    "Apakah Anda yakin ingin mereset semua soal?\n\n"
   );
   if (!ok) return;
   QuestionStore.resetToDefault();

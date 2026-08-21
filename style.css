@@ -306,7 +306,7 @@ button { font-family: inherit; cursor: pointer; border: none; }
   align-items: center;
   gap: 10px;
 }
-.btn-icon { font-size: 15px; }
+.btn-icon { font-size: 15px;}
 
 .btn-block { width: 100%; padding: 16px; font-size: 17px; }
 
