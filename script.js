@@ -15,7 +15,6 @@
    2. STATE GLOBAL PERMAINAN
    --------------------------------------------------------- */
 const MAX_BOXES = 24;      // batas atas kotak per sesi agar tampilan tetap nyaman
-const MIN_BOXES = 4;       // minimal soal yang dianggap layak untuk satu sesi
 const TIME_PER_QUESTION = 30;
 
 let TOTAL_BOXES = 18;      // dihitung ulang setiap initGame() sesuai jumlah soal tersedia
@@ -195,9 +194,16 @@ function launchConfetti(amount) {
    7. INISIALISASI PERMAINAN
    --------------------------------------------------------- */
 function initGame() {
-  // ambil pool soal (bawaan + tambahan guru) dari penyimpanan
+  // ambil pool soal (bawaan + tambahan guru) dari penyimpanan.
+  // Semua soal yang tersimpan dipakai, berapa pun jumlahnya —
+  // hanya jatuh ke DEFAULT_QUESTIONS kalau penyimpanan benar-benar kosong.
   const pool = QuestionStore.load();
-  const usablePool = pool.length >= MIN_BOXES ? pool : DEFAULT_QUESTIONS;
+  const usablePool = pool.length > 0 ? pool : DEFAULT_QUESTIONS;
+
+  if (usablePool.length === 0) {
+    alert("Belum ada soal sama sekali. Tambahkan soal dulu lewat Halaman Guru sebelum bermain.");
+    return false;
+  }
 
   TOTAL_BOXES = Math.min(usablePool.length, MAX_BOXES);
 
@@ -221,6 +227,7 @@ function initGame() {
   totalBoxesLabel.textContent = TOTAL_BOXES;
   updateProgress();
   renderBoxGrid();
+  return true;
 }
 
 /** Tentukan jumlah kolom grid berdasarkan lebar layar & jumlah kotak,
@@ -461,14 +468,29 @@ function getStarRating(percent) {
    --------------------------------------------------------- */
 function updateStartHint() {
   const pool = QuestionStore.load();
-  const count = Math.min(Math.max(pool.length, MIN_BOXES), MAX_BOXES);
-  startHint.textContent = `${count} kotak · ${count} pertanyaan seru menantimu!`;
+  const usable = pool.length > 0 ? pool : DEFAULT_QUESTIONS;
+  const count = Math.min(usable.length, MAX_BOXES);
+
+  // startHint bersifat opsional: pada versi kustomisasi tertentu
+  // elemen ini bisa jadi tidak ada di HTML, jadi selalu dicek dulu
+  // supaya tidak menyebabkan error yang menghentikan skrip lain.
+  if (startHint) {
+    startHint.textContent =
+      count === 0
+        ? "Belum ada soal. Guru bisa menambahkannya di Halaman Guru 📝"
+        : `${count} kotak · ${count} pertanyaan tersedia!`;
+  }
+
+  // Nonaktifkan tombol Mulai Bermain selama belum ada satu pun soal,
+  // supaya siswa tidak menekan tombol yang pasti gagal.
+  btnMulai.disabled = count === 0;
 }
 
 btnMulai.addEventListener("click", () => {
   playClickSound();
-  initGame();
-  showScreen(screenGame);
+  if (initGame()) {
+    showScreen(screenGame);
+  }
 });
 
 btnMainLagi.addEventListener("click", () => {
@@ -486,11 +508,10 @@ btnReset.addEventListener("click", () => {
   }
 });
 
- btnBackHome.addEventListener("click", () => {
+btnBackHome.addEventListener("click", () => {
   playClickSound();
   if (confirm("Kembali ke halaman awal? Progres permainan saat ini akan hilang.")) {
-    // clearInterval(timerInterval);
-    populateFilterSelects();
+    clearInterval(timerInterval);
     updateStartHint();
     showScreen(screenStart);
   }

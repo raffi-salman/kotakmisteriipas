@@ -49,7 +49,7 @@ function renderQuestionList() {
   questionList.innerHTML = "";
 
   if (list.length === 0) {
-    questionList.innerHTML = `<p class="empty-list-msg">Belum ada soal. Tambahkan soal pertama lewat form di samping. 📝</p>`;
+    questionList.innerHTML = `<p class="empty-list-msg">Belum ada soal. Tambahkan soal pertama lewat form yang disediakan. 📝</p>`;
     return;
   }
 
@@ -131,12 +131,13 @@ function startEdit(id) {
 
 function handleDelete(id) {
   const list = QuestionStore.load();
-  if (list.length <= 1) {
-    alert("Tidak bisa menghapus soal terakhir. Minimal harus ada 1 soal tersimpan.");
-    return;
-  }
   const q = list.find((item) => item.id === id);
-  const confirmMsg = q ? `Hapus soal ini?\n\n"${q.question}"` : "Hapus soal ini?";
+
+  const isLastOne = list.length === 1;
+  const confirmMsg = isLastOne
+    ? `Ini soal terakhir. Menghapusnya akan membuat daftar soal kosong (0 soal) dan siswa belum bisa bermain sampai ada soal baru ditambahkan.\n\nHapus soal ini?\n\n"${q ? q.question : ""}"`
+    : `Hapus soal ini?\n\n"${q ? q.question : ""}"`;
+
   if (!confirm(confirmMsg)) return;
 
   QuestionStore.remove(id);
@@ -201,11 +202,13 @@ questionForm.addEventListener("submit", (e) => {
 });
 
 /* ---------------------------------------------------------
-   RESET KE SOAL BAWAAN
+   RESET (HAPUS SEMUA SOAL)
+   Karena tidak ada soal bawaan, "reset" di sini berarti
+   mengosongkan seluruh daftar soal kembali ke 0.
    --------------------------------------------------------- */
 btnResetDefault.addEventListener("click", () => {
   const ok = confirm(
-    "Apakah Anda yakin ingin mereset semua soal?\n\n"
+    "Hapus SEMUA soal dan mulai dari 0 lagi?\n\nTindakan ini tidak bisa dibatalkan. Semua soal yang sudah dibuat akan hilang."
   );
   if (!ok) return;
   QuestionStore.resetToDefault();
